@@ -1,0 +1,19 @@
+{
+  "name": "adblocker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Chrome (Manifest V3) ad blocker built on EasyList and EasyPrivacy",
+  "type": "module",
+  "scripts": {
+    "fetch-lists": "node tools/fetch-lists.mjs",
+    "build": "node tools/build-filters.mjs && node tools/make-icons.mjs",
+    "build:filters": "node tools/build-filters.mjs",
+    "build:icons": "node tools/make-icons.mjs",
+    "test": "node --test \"tests/unit/*.test.mjs\"",
+    "test:e2e": "node tests/e2e/run.mjs",
+    "demo": "node tools/serve-test-page.mjs"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.1.0"
+  }
+}

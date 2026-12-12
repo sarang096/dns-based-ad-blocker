@@ -1,0 +1,73 @@
+{
+  "builtAt": "2026-12-12T17:19:14.420Z",
+  "lists": [
+    {
+      "id": "ads",
+      "name": "EasyList",
+      "homepage": "https://easylist.to/",
+      "version": "202612121527",
+      "lastModified": "12 Dec 2026 15:27 UTC",
+      "networkFilters": 58312,
+      "networkFiltersConverted": 55511,
+      "cosmeticFilters": 24367,
+      "cosmeticFiltersConverted": 24315,
+      "chromeRules": 3791,
+      "skipped": {
+        "pop-up filter ($popup)": 2756,
+        "extended cosmetic filter (#?#)": 293,
+        "cosmetic filter: only wildcard domains (like site.*)": 250,
+        "non-CSS (procedural) selector": 52,
+        "regular-expression filter": 23,
+        "unsupported option $rewrite": 8,
+        "element-hiding exception we cannot map to a domain": 8,
+        "misplaced \"|\" anchor": 3,
+        "unsupported option $csp": 3
+      }
+    },
+    {
+      "id": "trackers",
+      "name": "EasyPrivacy",
+      "homepage": "https://easylist.to/",
+      "version": "202612121541",
+      "lastModified": "12 Dec 2026 15:41 UTC",
+      "networkFilters": 56999,
+      "networkFiltersConverted": 56956,
+      "cosmeticFilters": 6,
+      "cosmeticFiltersConverted": 2,
+      "chromeRules": 9363,
+      "skipped": {
+        "scriptlet (+js)": 45,
+        "unsupported option $redirect": 29,
+        "regular-expression filter": 7,
+        "non-CSS (procedural) selector": 4,
+        "$domain: unusable ~excluded domain": 2,
+        "unsupported option $csp": 2,
+        "unsupported option $rewrite": 1,
+        "HTML filtering (##^)": 1,
+        "unsupported option $redirect-rule": 1,
+        "unsupported option $badfilter": 1
+      }
+    },
+    {
+      "id": "custom",
+      "name": "Project custom list",
+      "homepage": null,
+      "version": "1",
+      "lastModified": null,
+      "networkFilters": 1,
+      "networkFiltersConverted": 1,
+      "cosmeticFilters": 1,
+      "cosmeticFiltersConverted": 1,
+      "chromeRules": 1,
+      "skipped": {}
+    }
+  ],
+  "cosmetic": {
+    "genericStatic": 13331,
+    "genericDynamic": 301,
+    "siteSpecificDomains": 7840,
+    "noCosmeticDomains": 0,
+    "noGenericDomains": 183
+  },
+  "totalChromeRules": 13155
+}

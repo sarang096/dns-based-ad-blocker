@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Daily Byte — Adblocker demo page</title>
+    <link rel="stylesheet" href="demo.css" />
+  </head>
+  <body>
+    <!-- Hidden by the generic list (EasyList: ##ad-leaderboard) -->
+    <div id="ad-leaderboard" class="fake-ad wide" data-check="Top banner ad (#ad-leaderboard)">
+      ADVERTISEMENT · Buy 3 phones, get 0 free! Limited offer!!!
+    </div>
+
+    <header class="masthead">
+      <h1>The Daily Byte</h1>
+      <p>A fake news site for testing the adblocker.</p>
+    </header>
+
+    <div class="layout">
+      <main class="article">
+        <h2>Students build their own ad blocker</h2>
+        <img class="photo" src="assets/photo.svg" alt="Placeholder photo" data-check="Normal article image" />
+        <p>
+          This page is a demo. It contains fake ad boxes that the extension should hide, and it
+          asks real ad servers and trackers for scripts that the extension should block. The
+          panel at the bottom shows what happened.
+        </p>
+
+        <!-- Hidden by the generic list (EasyList: ##.sponsored-ad) -->
+        <div class="sponsored-ad fake-ad" data-check="In-article ad (.sponsored-ad)">
+          Sponsored · Doctors hate this one weird trick
+        </div>
+
+        <p>
+          Network blocking stops the ad from downloading at all. Element hiding then removes
+          the empty boxes that ads leave behind. Both together make the page look clean.
+        </p>
+
+        <!-- Hidden only on this site, by our own list (filters/custom.txt) -->
+        <article class="post demo-sponsored-post" data-check="Sponsored post (our custom site rule)">
+          <span class="label">Sponsored post</span>
+          <h3>10 gadgets you didn’t know you needed</h3>
+        </article>
+
+        <article class="post" data-check="Normal post">
+          <span class="label">Related</span>
+          <h3>How browsers decide what to download</h3>
+        </article>
+
+        <!-- Blocked by our own list: ||adblock-demo.localhost^*/fake-ad-server/ -->
+        <img class="banner" src="fake-ad-server/banner.svg" alt="Fake ad banner" data-network-check="Banner from our fake ad server" />
+      </main>
+
+      <aside class="sidebar">
+        <!-- Hidden by the generic list (EasyList: ##.ad-slot) -->
+        <div class="ad-slot fake-ad tall" data-check="Sidebar ad (.ad-slot)">AD · Win a free cruise</div>
+        <div class="box" data-check="Normal sidebar box">
+          <h3>Trending</h3>
+          <ol>
+            <li>Why semester 6 is the hardest</li>
+            <li>Chrome extensions explained</li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+
+    <section class="results" aria-live="polite">
+      <h2>What the blocker did</h2>
+      <p id="summary" class="summary">Checking…</p>
+      <div class="tables">
+        <div>
+          <h3>Network requests</h3>
+          <table id="network-table">
+            <thead><tr><th>Request</th><th>Should be</th><th>Result</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div>
+          <h3>Page elements</h3>
+          <table id="element-table">
+            <thead><tr><th>Element</th><th>Should be</th><th>Result</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <button type="button" id="recheck">Check again</button>
+    </section>
+
+    <script src="demo.js"></script>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+node_modules/
+# Downloaded filter lists: re-create them with `npm run fetch-lists`.
+filters/raw/
+# Output of the end-to-end test
+tests/e2e/output/
+# Chrome's own cache, written into the folder when the extension is loaded unpacked
+extension/_metadata/

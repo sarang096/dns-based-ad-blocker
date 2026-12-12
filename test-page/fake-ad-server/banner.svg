@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="100" viewBox="0 0 600 100">
+  <rect width="600" height="100" fill="#ffeb3b"/>
+  <rect x="4" y="4" width="592" height="92" fill="none" stroke="#e53935" stroke-width="6" stroke-dasharray="14 8"/>
+  <text x="300" y="62" font-family="Impact, Arial Black, sans-serif" font-size="34" text-anchor="middle" fill="#e53935">FAKE AD BANNER · CLICK HERE!</text>
+</svg>

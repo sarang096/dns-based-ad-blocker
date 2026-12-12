@@ -1,0 +1,19 @@
+[Adblock Plus 2.0]
+! Title: Project custom list
+! Version: 1
+! Our own filters, applied on top of EasyList and EasyPrivacy.
+! Same syntax as EasyList. Rebuild with `npm run build:filters` after editing.
+!
+! ---------------------------------------------------------------------------
+! Demo page rules
+! The demo page (test-page/, started with `npm run demo`) is served at
+! http://adblock-demo.localhost:8080. These rules show our own list working,
+! without needing the internet.
+! ---------------------------------------------------------------------------
+!
+! Network rule: block anything under the demo's fake ad server folder.
+! "^" also matches the ":" before the port number.
+||adblock-demo.localhost^*/fake-ad-server/
+!
+! Site-specific hiding rule: hide the demo's "sponsored post" only on the demo site.
+adblock-demo.localhost##.demo-sponsored-post

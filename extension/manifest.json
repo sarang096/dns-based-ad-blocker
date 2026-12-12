@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "Adblocker",
+  "version": "0.1.0",
+  "description": "Blocks ads and trackers using EasyList and EasyPrivacy. Everything runs on your computer.",
+  "minimum_chrome_version": "120",
+
+  "permissions": ["declarativeNetRequest", "storage", "scripting", "webRequest"],
+  "host_permissions": ["<all_urls>"],
+
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+
+  "declarative_net_request": {
+    "rule_resources": [
+      { "id": "ads", "enabled": true, "path": "rules/ads.json" },
+      { "id": "trackers", "enabled": true, "path": "rules/trackers.json" },
+      { "id": "custom", "enabled": true, "path": "rules/custom.json" }
+    ]
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content/hide-ads.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_origin_as_fallback": true
+    }
+  ],
+
+  "action": {
+    "default_title": "Adblocker",
+    "default_popup": "popup/popup.html",
+    "default_icon": { "16": "icons/icon-16.png", "32": "icons/icon-32.png" }
+  },
+
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  }
+}

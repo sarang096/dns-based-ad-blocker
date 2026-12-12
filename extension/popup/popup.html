@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Adblocker</title>
+    <link rel="stylesheet" href="../ui/base.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="header">
+      <img class="logo" src="../icons/icon-32.png" alt="" width="22" height="22" />
+      <h1>Adblocker</h1>
+      <label class="switch" title="Turn blocking on or off everywhere">
+        <input type="checkbox" id="enabled" role="switch" aria-label="Blocking on everywhere" />
+        <span class="switch-track"><span class="switch-thumb"></span></span>
+      </label>
+    </header>
+
+    <main>
+      <section class="site">
+        <p class="site-name" id="site">&nbsp;</p>
+        <p class="status" id="status">&nbsp;</p>
+      </section>
+
+      <section class="counter" id="counter">
+        <span class="counter-number" id="count">0</span>
+        <span class="counter-label">ads and trackers blocked on this page</span>
+      </section>
+
+      <button type="button" class="button" id="pause" disabled>Pause on this site</button>
+
+      <section class="top" id="top" hidden>
+        <h2>Most blocked on this page</h2>
+        <ol class="top-list" id="top-list"></ol>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span id="total">&nbsp;</span>
+      <a href="#" id="open-options">Settings</a>
+    </footer>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

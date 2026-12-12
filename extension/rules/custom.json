@@ -1,0 +1,3 @@
+[
+{"id":1,"priority":1,"action":{"type":"block"},"condition":{"urlFilter":"||adblock-demo.localhost^*/fake-ad-server/"}}
+]
