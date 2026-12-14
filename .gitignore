@@ -5,3 +5,7 @@ filters/raw/
 tests/e2e/output/
 # Chrome's own cache, written into the folder when the extension is loaded unpacked
 extension/_metadata/
+# DNS blocker: runtime files (database, saved cache, demo state) and the generated block
+# list (re-create it with `npm run fetch-lists && npm run dns:build`).
+dns-blocker/data/
+dns-blocker/config.json

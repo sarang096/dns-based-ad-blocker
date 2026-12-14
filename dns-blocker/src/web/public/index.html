@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DNS blocker</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="app.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <img src="icon.svg" alt="" width="28" height="28" />
+        <h1>DNS blocker</h1>
+        <span id="mode" class="badge"></span>
+      </div>
+      <div id="point" class="point"></div>
+      <button id="stop" class="button danger" type="button">Stop</button>
+    </header>
+
+    <div id="offline" class="offline" hidden>The blocker is not running. Start it again with <code>npm run dns:demo</code>.</div>
+
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button role="tab" id="tab-btn-overview" aria-controls="tab-overview" data-tab="overview">Overview</button>
+      <button role="tab" id="tab-btn-devices" aria-controls="tab-devices" data-tab="devices">Devices</button>
+      <button role="tab" id="tab-btn-domains" aria-controls="tab-domains" data-tab="domains">Domains</button>
+    </nav>
+
+    <main>
+      <section id="tab-overview" role="tabpanel" aria-labelledby="tab-btn-overview">
+        <div class="kpis">
+          <div class="card hero">
+            <p class="label">Ads and trackers blocked today</p>
+            <p class="hero-value" id="hero">–</p>
+            <p class="sub" id="hero-sub"></p>
+          </div>
+          <div class="tiles">
+            <div class="card tile"><p class="label">Questions today</p><p class="value" id="kpi-queries">–</p></div>
+            <div class="card tile"><p class="label">Answered from memory</p><p class="value" id="kpi-cache">–</p><p class="sub">cache hit rate</p></div>
+            <div class="card tile"><p class="label">Blocked or cached answer</p><p class="value" id="kpi-fast">–</p><p class="sub">95% of answers faster than this</p></div>
+            <div class="card tile"><p class="label">Answer from the internet</p><p class="value" id="kpi-upstream">–</p><p class="sub">average</p></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Questions per hour, last 24 hours</h2>
+            <ul class="legend" aria-label="Legend">
+              <li><span class="swatch blocked"></span>Blocked</li>
+              <li><span class="swatch allowed"></span>Allowed</li>
+            </ul>
+          </div>
+          <div id="chart" class="chart"></div>
+          <details class="table-view">
+            <summary>Show as table</summary>
+            <table id="chart-table" class="data"></table>
+          </details>
+        </div>
+
+        <div class="columns">
+          <div class="card">
+            <h2>Most blocked today</h2>
+            <ol id="top" class="ranked"></ol>
+            <p id="top-empty" class="empty" hidden>Nothing blocked yet today.</p>
+          </div>
+          <div class="card">
+            <h2>Upstream DNS servers</h2>
+            <p class="note">Each new name is asked from the two fastest at once; the first answer wins.</p>
+            <table id="upstreams" class="data"></table>
+            <p id="blocklist-info" class="note"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-devices" role="tabpanel" aria-labelledby="tab-btn-devices" hidden>
+        <div class="card">
+          <h2>Devices</h2>
+          <p class="note">
+            Every device whose DNS is set to this laptop gets ads blocked. Devices nobody set up never reach the blocker.
+            If a site breaks on a device, pause it.
+          </p>
+          <table id="devices" class="data"></table>
+          <p id="devices-empty" class="empty" hidden>No devices yet.</p>
+        </div>
+        <div id="log-card" class="card" hidden>
+          <div class="card-head">
+            <h2 id="log-title">Recent questions</h2>
+            <div class="segmented" role="group" aria-label="Show">
+              <button type="button" data-filter="all" aria-pressed="true">All</button>
+              <button type="button" data-filter="blocked" aria-pressed="false">Blocked only</button>
+            </div>
+          </div>
+          <table id="log" class="data"></table>
+          <p id="log-empty" class="empty" hidden>No questions logged yet.</p>
+        </div>
+      </section>
+
+      <section id="tab-domains" role="tabpanel" aria-labelledby="tab-btn-domains" hidden>
+        <div class="card">
+          <h2>Your rules</h2>
+          <p class="note">Your rules win over the block lists. A rule also covers all subdomains.</p>
+          <form id="rule-form" class="rule-form">
+            <input id="rule-domain" type="text" placeholder="ads.example.com" aria-label="Domain" autocomplete="off" spellcheck="false" />
+            <select id="rule-kind" aria-label="Rule">
+              <option value="block">Block</option>
+              <option value="allow">Allow</option>
+            </select>
+            <button class="button primary" type="submit">Add</button>
+          </form>
+          <p id="rule-error" class="error" role="alert"></p>
+          <table id="rules" class="data"></table>
+          <p id="rules-empty" class="empty" hidden>No rules yet.</p>
+        </div>
+        <div class="card">
+          <h2>Maintenance</h2>
+          <div class="actions">
+            <button id="clear-cache" class="button" type="button">Clear the DNS cache</button>
+            <button id="clear-logs" class="button" type="button">Delete all query logs</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="stop-dialog" aria-labelledby="stop-title">
+      <form method="dialog">
+        <h2 id="stop-title">Stop the blocker?</h2>
+        <p>This laptop's DNS setting goes back to how it was.</p>
+        <div id="stop-pointing"></div>
+        <label class="check"><input id="stop-clear" type="checkbox" /> Also delete the query logs</label>
+        <div class="actions end">
+          <button class="button" value="cancel" type="submit">Cancel</button>
+          <button id="stop-confirm" class="button danger" value="stop" type="submit">Stop</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

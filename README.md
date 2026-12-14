@@ -1,15 +1,25 @@
 # Adblocker
 
-A Chrome extension (Manifest V3) that blocks ads and trackers using the public
-[EasyList](https://easylist.to/) and EasyPrivacy filter lists. Everything runs on the
-user's computer; nothing is sent anywhere.
+Two ad blockers built on the public [EasyList](https://easylist.to/) and EasyPrivacy
+filter lists:
+
+1. **A Chrome extension** (Manifest V3), described below. Everything runs in the
+   browser; nothing is sent anywhere.
+2. **A DNS blocker** for any device on the home Wi-Fi (phones, TVs, other laptops), with a
+   web dashboard. It runs on this laptop only while you want to show it. See
+   [dns-blocker/README.md](dns-blocker/README.md).
+
+The two cover different things: the DNS blocker works for every app on every device it
+serves; the extension can also hide the empty boxes ads leave behind inside Chrome.
+
+## Chrome extension
 
 - **Network blocking:** ad and tracker requests are stopped before they download.
 - **Element hiding:** the empty boxes that ads leave behind are hidden with CSS.
 - **Popup:** on/off switch, "pause on this site", and a live count of blocked requests.
 - **Options page:** paused sites, statistics for the last 7 days, filter list dates.
 
-## Try it
+### Try it
 
 1. Open `chrome://extensions`, switch on **Developer mode** (top right).
 2. Click **Load unpacked** and choose the `extension` folder.
@@ -25,7 +35,7 @@ Then open http://adblock-demo.localhost:8080. The panel at the bottom of the pag
 which requests were blocked and which ad boxes were hidden. Switch the extension off in
 the popup to see the ads come back.
 
-## How it works
+### How it works
 
 ```
 filters/raw/easylist.txt ─┐                       extension/rules/*.json       (Chrome blocks requests)
@@ -68,12 +78,16 @@ background, which does the work. Only the extension's own pages may change setti
 
 | Command | What it does |
 |---|---|
-| `npm install` | Installs the test tool (only needed for `test:e2e`) |
-| `npm run fetch-lists` | Downloads the latest EasyList / EasyPrivacy into `filters/raw/` |
-| `npm run build` | Converts the lists and draws the icons |
-| `npm test` | Unit tests for the converter + checks every generated rule |
+| `npm install` | Installs Express (DNS dashboard) and the test tool |
+| `npm run fetch-lists` | Downloads the latest EasyList / EasyPrivacy (and the AdGuard DNS filter) into `filters/raw/` |
+| `npm run build` | Converts the lists for the extension, draws the icons, builds the DNS block list |
+| `npm test` | All unit and integration tests (extension and DNS blocker) |
 | `npm run test:e2e` | Loads the extension in Chrome and tests it on the demo page; screenshots go to `tests/e2e/output/` |
 | `npm run demo` | Serves the demo page at http://adblock-demo.localhost:8080 |
+| `npm run dns:build` | Builds the DNS block list (`dns-blocker/data/blocklist.json`) |
+| `npm run dns:dev` | DNS blocker in safe mode: port 5300, nothing on the laptop changes |
+| `npm run dns:demo` | DNS blocker for a real demo (Windows; asks for permission) |
+| `npm run dns:restore` | Puts the laptop's DNS back if a demo was closed by force |
 
 After changing the filter lists or `filters/custom.txt`, run `npm run build` and press the
 reload button on the extension in `chrome://extensions`.
@@ -83,7 +97,7 @@ reload button on the extension in `chrome://extensions`.
 `filters/custom.txt` holds the project's own filters, in the same syntax as EasyList.
 It currently has the rules the demo page uses.
 
-## Known limitations
+## Known limitations of the extension
 
 - Pop-up filters (`$popup`), regular-expression filters, and uBlock/AdGuard-only syntax
   (scriptlets, `#?#` procedural filters) are not converted. The build summary lists them.
@@ -97,11 +111,14 @@ It currently has the rules the demo page uses.
 
 - **Next:** custom filters typed by the user, element picker ("click an ad to block it"),
   charts on the options page.
-- **Phase 2:** backend (Node + Express) with a database and web dashboard: automatic filter
-  list updates, settings sync across devices, statistics, broken-site reports.
+- **Done in phase 2:** the DNS blocker, with a Node + Express backend, SQLite database and
+  web dashboard (`dns-blocker/`).
+- **Later:** automatic filter list updates, running the DNS blocker permanently for the
+  whole house ("Way 2" in `plan.md`), broken-site reports.
 
 ## Credits
 
 Filter lists: [EasyList and EasyPrivacy](https://easylist.to/) by The EasyList authors,
 licensed under GPLv3 / CC BY-SA 3.0. The generated files in `extension/rules/` and
-`extension/cosmetic/` are derived from them.
+`extension/cosmetic/` are derived from them. The DNS blocker also uses the
+[AdGuard DNS filter](https://github.com/AdguardTeam/AdGuardSDNSFilter) (GPLv3).
