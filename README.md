@@ -1,16 +1,31 @@
 # Adblocker
 
-Two ad blockers built on the public [EasyList](https://easylist.to/) and EasyPrivacy
-filter lists:
+A college project (Engineering, semester 6) that blocks ads and trackers in two different
+ways. Both are built on the public [EasyList](https://easylist.to/) and EasyPrivacy filter
+lists, and both are written in JavaScript.
 
 1. **A Chrome extension** (Manifest V3), described below. Everything runs in the
    browser; nothing is sent anywhere.
-2. **A DNS blocker** for any device on the home Wi-Fi (phones, TVs, other laptops), with a
-   web dashboard. It runs on this laptop only while you want to show it. See
-   [dns-blocker/README.md](dns-blocker/README.md).
+2. **A DNS blocker** for devices on a home Wi-Fi network (phones, TVs, other laptops), with
+   a web dashboard. It runs on one computer, only while you want it on, and the router is
+   never changed. See [dns-blocker/README.md](dns-blocker/README.md).
 
-The two cover different things: the DNS blocker works for every app on every device it
-serves; the extension can also hide the empty boxes ads leave behind inside Chrome.
+The two cover different things: the DNS blocker works for every app on every device that
+uses it; the extension can also hide the empty boxes ads leave behind inside Chrome. They
+don't depend on each other, and you can use either one alone.
+
+## Requirements
+
+- **Node.js 22 or newer** (tested on 22.17). The DNS blocker uses Node's built-in SQLite.
+- **Google Chrome** for the extension.
+- **Windows** for the DNS blocker's real demo mode (it sets the computer's DNS and
+  firewall). Its safe test mode runs on any system.
+
+Then, from the project folder:
+
+```
+npm install
+```
 
 ## Chrome extension
 
@@ -85,9 +100,9 @@ background, which does the work. Only the extension's own pages may change setti
 | `npm run test:e2e` | Loads the extension in Chrome and tests it on the demo page; screenshots go to `tests/e2e/output/` |
 | `npm run demo` | Serves the demo page at http://adblock-demo.localhost:8080 |
 | `npm run dns:build` | Builds the DNS block list (`dns-blocker/data/blocklist.json`) |
-| `npm run dns:dev` | DNS blocker in safe mode: port 5300, nothing on the laptop changes |
+| `npm run dns:dev` | DNS blocker in safe mode: port 5300, nothing on the computer changes |
 | `npm run dns:demo` | DNS blocker for a real demo (Windows; asks for permission) |
-| `npm run dns:restore` | Puts the laptop's DNS back if a demo was closed by force |
+| `npm run dns:restore` | Puts the computer's DNS back if a demo was closed by force |
 
 After changing the filter lists or `filters/custom.txt`, run `npm run build` and press the
 reload button on the extension in `chrome://extensions`.
@@ -113,8 +128,9 @@ It currently has the rules the demo page uses.
   charts on the options page.
 - **Done in phase 2:** the DNS blocker, with a Node + Express backend, SQLite database and
   web dashboard (`dns-blocker/`).
-- **Later:** automatic filter list updates, running the DNS blocker permanently for the
-  whole house ("Way 2" in `plan.md`), broken-site reports.
+- **Later:** automatic filter list updates, running the DNS blocker permanently on an
+  always-on machine for the whole household (the idea is described in `plan.md`),
+  broken-site reports.
 
 ## Credits
 
